@@ -11,32 +11,54 @@
         
         body {
             font-family: 'M PLUS Rounded 1c', sans-serif;
-            background: #2A1810;
+            background: linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 45%, #F1F8E9 100%);
+            background-image: 
+                radial-gradient(rgba(76, 175, 80, 0.08) 2px, transparent 2px),
+                linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 50%, #DCEDC8 100%);
+            background-size: 24px 24px, 100% 100%;
             user-select: none;
             touch-action: manipulation;
         }
 
+        /* スーパーの商品陳列ゴンドラ棚風 */
         .wood-shelf {
-            background: linear-gradient(180deg, #3E2317 0%, #2A1810 100%);
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 20px rgba(0,0,0,0.5);
-            border: 6px solid #5C3A21;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            box-shadow: 0 12px 28px rgba(27, 94, 32, 0.18), inset 0 2px 0 #FFFFFF;
+            border: 5px solid #2E7D32;
+            position: relative;
         }
 
+        /* 棚上部のスーパー看板風ストライプ */
+        .supermarket-awning {
+            background: repeating-linear-gradient(
+                90deg,
+                #E53935,
+                #E53935 16px,
+                #FFFFFF 16px,
+                #FFFFFF 32px
+            );
+            height: 10px;
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        /* 各段の陳列棚と黄色いプライスレール（値札バー） */
         .shelf-row {
-            background: rgba(0, 0, 0, 0.4);
-            border: 3px solid #4A2E1B;
-            box-shadow: inset 0 4px 8px rgba(0,0,0,0.6);
+            background: linear-gradient(180deg, #ECEFF1 0%, #CFD8DC 85%, #FDD835 85%, #FBC02D 100%);
+            border: 2px solid #B0BEC5;
+            border-bottom: 4px solid #F57F17;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
         }
 
         .item-card {
             transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            background: linear-gradient(135deg, #4A2E1B 0%, #2D1A0E 100%);
-            border: 2px solid #6E462A;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
         }
 
         .item-card.movable {
-            border: 3px solid #FBBF24;
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+            border: 3px solid #FF6F00;
+            box-shadow: 0 0 12px rgba(255, 111, 0, 0.65);
             transform: scale(1.05);
             cursor: pointer;
         }
@@ -44,19 +66,20 @@
         .item-card.movable::after {
             content: "★";
             position: absolute;
-            top: -5px;
-            right: -5px;
-            background: #FBBF24;
-            color: #000;
+            top: -6px;
+            right: -6px;
+            background: #FFCA28;
+            color: #B71C1C;
             font-size: 11px;
             font-weight: 900;
             width: 18px;
             height: 18px;
             border-radius: 50%;
+            border: 1.5px solid #FFF;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
             animation: pulse 1.5s infinite;
         }
 
@@ -73,89 +96,109 @@
 
         /* 完成した棚のスタイル */
         .completed-shelf {
-            border: 2px solid #10B981 !important;
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5) !important;
+            border: 2px solid #00C853 !important;
+            background: rgba(0, 200, 83, 0.12);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 200, 83, 0.35) !important;
         }
 
         .completed-badge {
             position: absolute;
-            top: -8px;
+            top: -10px;
             left: 50%;
             transform: translateX(-50%);
-            background: linear-gradient(135deg, #10B981, #059669);
-            color: white;
+            background: linear-gradient(135deg, #FF3D00, #DD2C00);
+            color: #FFFDE7;
+            border: 1.5px solid #FFEA00;
             font-size: 9px;
             font-weight: 900;
-            padding: 2px 6px;
+            padding: 1px 7px;
             border-radius: 9999px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
             white-space: nowrap;
             z-index: 20;
         }
 
+        /* 買い物カゴ風一時置きトレイ */
         .tray-slot {
-            background: rgba(0, 0, 0, 0.5);
-            border: 2px solid #5C3A21;
+            background: #FFFFFF;
+            border: 2.5px dashed #43A047;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
         }
     </style>
 </head>
-<body class="flex flex-col h-screen max-w-md mx-auto text-white overflow-hidden">
+<body class="flex flex-col h-screen max-w-md mx-auto text-slate-800 overflow-hidden">
 
-    <!-- ヘッダー -->
-    <header class="p-3 flex justify-between items-center bg-black/40 border-b border-amber-900/40">
-        <div>
-            <h1 class="text-lg font-black text-amber-400">Sort Master</h1>
-            <p class="text-[10px] text-amber-200/70">棚と棚の真ん中だけ操作可能</p>
+    <!-- スーパー特売風ヘッダー -->
+    <header class="p-3 flex justify-between items-center bg-gradient-to-r from-green-700 via-green-600 to-emerald-600 text-white shadow-md border-b-4 border-yellow-400">
+        <div class="flex items-center gap-2">
+            <div class="bg-yellow-400 text-red-700 font-black text-xs px-2 py-1 rounded-lg shadow transform -rotate-3 border border-white">
+                新鮮市場
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-black tracking-tight text-white drop-shadow">スーパー棚整理パズル</h1>
+                <p class="text-[10px] text-yellow-200 font-bold">真ん中の通路側から品出ししよう！</p>
+            </div>
         </div>
         <div class="flex items-center gap-2">
-            <div class="bg-amber-950/80 border border-amber-700/50 px-3 py-1 rounded-full text-xs font-bold text-amber-300">
+            <div class="bg-red-600 border-2 border-yellow-300 px-3 py-1 rounded-full text-xs font-black text-yellow-200 shadow">
                 LEVEL <span id="level-num">1</span>
             </div>
-            <button onclick="initGame(currentLevel)" class="bg-amber-800 hover:bg-amber-700 text-amber-100 p-2 rounded-lg text-xs transition">
+            <button onclick="initGame(currentLevel)" class="bg-yellow-400 hover:bg-yellow-300 text-green-950 font-black p-2 rounded-xl text-xs shadow transition active:scale-95">
                 <i class="fa-solid fa-rotate-right"></i>
             </button>
         </div>
     </header>
 
     <!-- 通知トースト -->
-    <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-red-600/90 text-white text-xs px-4 py-2 rounded-full font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-red-600 text-white border-2 border-yellow-300 text-xs px-4 py-2 rounded-full font-black shadow-xl opacity-0 pointer-events-none transition-all duration-300">
         メッセージ
     </div>
 
     <!-- クリアオーバーレイ -->
-    <div id="win-modal" class="fixed inset-0 z-50 bg-black/80 flex flex-col items-center justify-center gap-4 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="text-4xl animate-bounce">🎉</div>
-        <h2 class="text-2xl font-black text-amber-400 tracking-wider">LEVEL COMPLETE !!</h2>
-        <p class="text-amber-200 text-xs font-bold">すべての棚がきれいに整理されました！</p>
-        <button onclick="nextLevel()" class="mt-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-amber-950 font-black px-6 py-2.5 rounded-full text-sm shadow-lg shadow-orange-950/50 transition transform active:scale-95">
-            次のレベルへ ➔
-        </button>
+    <div id="win-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center gap-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white border-4 border-green-600 rounded-3xl p-6 mx-4 max-w-xs w-full flex flex-col items-center text-center shadow-2xl">
+            <div class="text-5xl animate-bounce mb-2">🛒✨</div>
+            <div class="bg-red-600 text-yellow-300 text-[10px] font-black px-3 py-0.5 rounded-full mb-1">完売御礼！</div>
+            <h2 class="text-2xl font-black text-green-700 tracking-wider">LEVEL COMPLETE !!</h2>
+            <p class="text-slate-600 text-xs font-bold mt-1">売り場の陳列がピカピカに揃いました！</p>
+            <button onclick="nextLevel()" class="mt-4 w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-black px-6 py-3 rounded-full text-sm shadow-lg transition transform active:scale-95 border-2 border-yellow-300">
+                次の売り場へ進む ➔
+            </button>
+        </div>
     </div>
 
-    <!-- パズルメインエリア -->
+    <!-- パズルメインエリア（スーパー陳列ゴンドラ） -->
     <main class="flex-1 p-2 flex flex-col justify-center items-center overflow-y-auto">
-        <div class="wood-shelf w-full rounded-2xl p-2.5 flex flex-col gap-2">
-            
-            <div class="text-center text-[10px] text-amber-400/90 font-bold tracking-wider flex items-center justify-center gap-2">
-                <span>← 奥に詰める</span>
-                <span class="bg-amber-500/20 px-2 py-0.5 rounded border border-amber-500/40 text-amber-300">中央（真ん中）の空欄</span>
-                <span>奥に詰める →</span>
-            </div>
+        <div class="wood-shelf w-full rounded-2xl overflow-hidden flex flex-col">
+            <!-- 赤白ストライプの店頭テント装飾 -->
+            <div class="supermarket-awning w-full"></div>
 
-            <div id="shelf-container" class="flex flex-col gap-2">
-                <!-- Javascriptで生成 -->
+            <div class="p-2.5 flex flex-col gap-2">
+                <div class="text-center text-[10px] text-green-800 font-black tracking-wider flex items-center justify-center gap-2 bg-green-100/80 py-1 px-2 rounded-lg border border-green-300">
+                    <span>← 奥に陳列</span>
+                    <span class="bg-red-600 px-2 py-0.5 rounded text-yellow-200 shadow-xs">売り場中央通路</span>
+                    <span>奥に陳列 →</span>
+                </div>
+
+                <div id="shelf-container" class="flex flex-col gap-2.5">
+                    <!-- Javascriptで生成 -->
+                </div>
             </div>
         </div>
     </main>
 
-    <!-- 一時置きトレイ -->
-    <footer class="p-3 bg-black/60 border-t border-amber-900/40 flex flex-col gap-2">
-        <div class="flex justify-between items-center text-xs px-1 text-amber-300/80 font-bold">
-            <span>一時置きトレイ</span>
-            <span id="tray-count">0 / 4</span>
+    <!-- 買い物カゴ風・一時置きトレイ -->
+    <footer class="p-3 bg-gradient-to-t from-green-800 to-green-700 border-t-4 border-yellow-400 flex flex-col gap-2 shadow-inner">
+        <div class="flex justify-between items-center text-xs px-1 text-white font-black">
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-basket-shopping text-yellow-300"></i>
+                <span>買い物カゴ（一時置き）</span>
+            </span>
+            <span id="tray-count" class="bg-green-950/60 px-2.5 py-0.5 rounded-full text-yellow-300 border border-yellow-400/40">0 / 4</span>
         </div>
         
-        <div id="tray-container" class="flex justify-center gap-2">
+        <div id="tray-container" class="flex justify-center gap-2.5">
             <!-- Javascriptで生成 -->
         </div>
     </footer>
@@ -288,21 +331,21 @@
                     
                     if (item) {
                         const itemData = ALL_ITEMS.find(it => it.id === item) || { color: 'from-amber-600 to-amber-800', icon: '❓' };
-                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-70'} ${isSelected ? 'selected' : ''}`;
+                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-85'} ${isSelected ? 'selected' : ''}`;
                         slot.innerText = itemData.icon;
                         slot.onclick = () => handleSlotClick(rowIndex, true);
                     } else {
-                        slot.className += 'border border-dashed border-amber-900/40 bg-black/20 text-[9px] text-amber-200/30 flex items-center justify-center';
+                        slot.className += 'border border-dashed border-slate-400/70 bg-white/60 text-[9px] text-slate-500 font-bold flex items-center justify-center';
                         slot.innerText = i === row.left.length ? '空' : '奥';
                         slot.onclick = () => handleSlotClick(rowIndex, true);
                     }
                     leftShelfEl.appendChild(slot);
                 }
 
-                // --- 中央の「縦一列 空スペース」 ---
+                // --- 中央の「縦一列 空スペース（売り場通路）」 ---
                 const centerGapEl = document.createElement('div');
-                centerGapEl.className = 'w-5 sm:w-6 h-9 sm:h-10 border border-dashed border-amber-500/40 bg-amber-500/10 rounded-lg flex items-center justify-center text-[8px] sm:text-[9px] text-amber-300 font-bold flex-col leading-tight shrink-0 mx-0.5';
-                centerGapEl.innerHTML = '<span>↔</span><span>間</span>';
+                centerGapEl.className = 'w-5 sm:w-6 h-9 sm:h-10 border border-dashed border-red-400 bg-yellow-100/90 rounded-lg flex items-center justify-center text-[8px] sm:text-[9px] text-red-700 font-black flex-col leading-tight shrink-0 mx-0.5 shadow-xs';
+                centerGapEl.innerHTML = '<span>↔</span><span>通</span>';
 
                 // --- 右棚 ---
                 const rightShelfEl = document.createElement('div');
@@ -317,7 +360,6 @@
                 }
 
                 // 右棚のマスを描画 (手前・中央 [0] -> 奥 [MAX-1])
-                // マスを右詰めで配置するため、空枠とアイテムの並びを奥（右側）から詰まるように計算
                 const rightEmptyCount = MAX_CAPACITY - row.right.length;
                 for (let i = 0; i < MAX_CAPACITY; i++) {
                     const slot = document.createElement('div');
@@ -331,11 +373,11 @@
 
                     if (item) {
                         const itemData = ALL_ITEMS.find(it => it.id === item) || { color: 'from-amber-600 to-amber-800', icon: '❓' };
-                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-70'} ${isSelected ? 'selected' : ''}`;
+                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-85'} ${isSelected ? 'selected' : ''}`;
                         slot.innerText = itemData.icon;
                         slot.onclick = () => handleSlotClick(rowIndex, false);
                     } else {
-                        slot.className += 'border border-dashed border-amber-900/40 bg-black/20 text-[9px] text-amber-200/30 flex items-center justify-center';
+                        slot.className += 'border border-dashed border-slate-400/70 bg-white/60 text-[9px] text-slate-500 font-bold flex items-center justify-center';
                         slot.innerText = (i === rightEmptyCount - 1) ? '空' : '奥';
                         slot.onclick = () => handleSlotClick(rowIndex, false);
                     }
@@ -437,6 +479,1136 @@
                         showToast("トレイがいっぱいです！");
                         return;
                     }
+                    const itemToMove = getSelectedItem();
+                    removeSelectedItem();
+                    tray.push(itemToMove);
+                    selected = null;
+                    render();
+                }
+            } else {
+                if (tray[index]) {
+                    selected = { source: 'tray', index };
+                    render();
+                }
+            }
+        }
+
+        function getSelectedItem() {
+            if (!selected) return null;
+            if (selected.source === 'shelf') {
+                const shelf = selected.isLeft ? shelves[selected.rowIndex].left : shelves[selected.rowIndex].right;
+                return shelf[selected.index];
+            } else {
+                return tray[selected.index];
+            }
+        }
+
+        function removeSelectedItem() {
+            if (selected.source === 'shelf') {
+                const shelf = selected.isLeft ? shelves[selected.rowIndex].left : shelves[selected.rowIndex].right;
+                if (selected.isLeft) {
+                    shelf.pop();
+                } else {
+                    shelf.shift(); // 右棚は0番目を取り出す
+                }
+            } else {
+                tray.splice(selected.index, 1);
+            }
+        }
+
+        function checkWin() {
+            let isComplete = true;
+            shelves.forEach(row => {
+                [row.left, row.right].forEach(shelf => {
+                    if (shelf.length > 0 && (shelf.length !== MAX_CAPACITY || !shelf.every(item => item === shelf[0]))) {
+                        isComplete = false;
+                    }
+                });
+            });
+
+            if (isComplete && tray.length === 0) {
+                setTimeout(() => {
+                    const winModal = document.getElementById('win-modal');
+                    if (winModal) {
+                        winModal.classList.remove('opacity-0', 'pointer-events-none');
+                    }
+                }, 300);
+            }
+        }
+
+        function nextLevel() {
+            initGame(currentLevel + 1);
+        }
+
+        window.onload = function() {
+            initGame(1);
+        };
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Master: リアル棚整理パズル</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap');
+        
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 45%, #F1F8E9 100%);
+            background-image: 
+                radial-gradient(rgba(76, 175, 80, 0.08) 2px, transparent 2px),
+                linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 50%, #DCEDC8 100%);
+            background-size: 24px 24px, 100% 100%;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* スーパーの商品陳列ゴンドラ棚風 */
+        .wood-shelf {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            box-shadow: 0 12px 28px rgba(27, 94, 32, 0.18), inset 0 2px 0 #FFFFFF;
+            border: 5px solid #2E7D32;
+            position: relative;
+        }
+
+        /* 棚上部のスーパー看板風ストライプ */
+        .supermarket-awning {
+            background: repeating-linear-gradient(
+                90deg,
+                #E53935,
+                #E53935 16px,
+                #FFFFFF 16px,
+                #FFFFFF 32px
+            );
+            height: 10px;
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        /* 各段の陳列棚と黄色いプライスレール（値札バー） */
+        .shelf-row {
+            background: linear-gradient(180deg, #ECEFF1 0%, #CFD8DC 85%, #FDD835 85%, #FBC02D 100%);
+            border: 2px solid #B0BEC5;
+            border-bottom: 4px solid #F57F17;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .item-card {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .item-card.movable {
+            border: 3px solid #FF6F00;
+            box-shadow: 0 0 12px rgba(255, 111, 0, 0.65);
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        .item-card.movable::after {
+            content: "★";
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #FFCA28;
+            color: #B71C1C;
+            font-size: 11px;
+            font-weight: 900;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1.5px solid #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .selected {
+            border-color: #EF4444 !important;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.8) !important;
+            transform: translateY(-4px) scale(1.08) !important;
+        }
+
+        /* 完成した棚のスタイル */
+        .completed-shelf {
+            border: 2px solid #00C853 !important;
+            background: rgba(0, 200, 83, 0.12);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 200, 83, 0.35) !important;
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FF3D00, #DD2C00);
+            color: #FFFDE7;
+            border: 1.5px solid #FFEA00;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            z-index: 20;
+        }
+
+        /* 買い物カゴ風一時置きトレイ */
+        .tray-slot {
+            background: #FFFFFF;
+            border: 2.5px dashed #43A047;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen max-w-md mx-auto text-slate-800 overflow-hidden">
+
+    <!-- スーパー特売風ヘッダー -->
+    <header class="p-3 flex justify-between items-center bg-gradient-to-r from-green-700 via-green-600 to-emerald-600 text-white shadow-md border-b-4 border-yellow-400">
+        <div class="flex items-center gap-2">
+            <div class="bg-yellow-400 text-red-700 font-black text-xs px-2 py-1 rounded-lg shadow transform -rotate-3 border border-white">
+                新鮮市場
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg font-black tracking-tight text-white drop-shadow">スーパー棚整理パズル</h1>
+                <p class="text-[10px] text-yellow-200 font-bold">真ん中の通路側から品出ししよう！</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="bg-red-600 border-2 border-yellow-300 px-3 py-1 rounded-full text-xs font-black text-yellow-200 shadow">
+                LEVEL <span id="level-num">1</span>
+            </div>
+            <button onclick="initGame(currentLevel)" class="bg-yellow-400 hover:bg-yellow-300 text-green-950 font-black p-2 rounded-xl text-xs shadow transition active:scale-95">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 通知トースト -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-red-600 text-white border-2 border-yellow-300 text-xs px-4 py-2 rounded-full font-black shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        メッセージ
+    </div>
+
+    <!-- クリアオーバーレイ -->
+    <div id="win-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center gap-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white border-4 border-green-600 rounded-3xl p-6 mx-4 max-w-xs w-full flex flex-col items-center text-center shadow-2xl">
+            <div class="text-5xl animate-bounce mb-2">🛒✨</div>
+            <div class="bg-red-600 text-yellow-300 text-[10px] font-black px-3 py-0.5 rounded-full mb-1">完売御礼！</div>
+            <h2 class="text-2xl font-black text-green-700 tracking-wider">LEVEL COMPLETE !!</h2>
+            <p class="text-slate-600 text-xs font-bold mt-1">売り場の陳列がピカピカに揃いました！</p>
+            <button onclick="nextLevel()" class="mt-4 w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-black px-6 py-3 rounded-full text-sm shadow-lg transition transform active:scale-95 border-2 border-yellow-300">
+                次の売り場へ進む ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- パズルメインエリア（スーパー陳列ゴンドラ） -->
+    <main class="flex-1 p-2 flex flex-col justify-center items-center overflow-y-auto">
+        <div class="wood-shelf w-full rounded-2xl overflow-hidden flex flex-col">
+            <!-- 赤白ストライプの店頭テント装飾 -->
+            <div class="supermarket-awning w-full"></div>
+
+            <div class="p-2.5 flex flex-col gap-2">
+                <div class="text-center text-[10px] text-green-800 font-black tracking-wider flex items-center justify-center gap-2 bg-green-100/80 py-1 px-2 rounded-lg border border-green-300">
+                    <span>← 奥に陳列</span>
+                    <span class="bg-red-600 px-2 py-0.5 rounded text-yellow-200 shadow-xs">売り場中央通路</span>
+                    <span>奥に陳列 →</span>
+                </div>
+
+                <div id="shelf-container" class="flex flex-col gap-2.5">
+                    <!-- Javascriptで生成 -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 買い物カゴ風・一時置きトレイ -->
+    <footer class="p-3 bg-gradient-to-t from-green-800 to-green-700 border-t-4 border-yellow-400 flex flex-col gap-2 shadow-inner">
+        <div class="flex justify-between items-center text-xs px-1 text-white font-black">
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-basket-shopping text-yellow-300"></i>
+                <span>買い物カゴ（一時置き）</span>
+            </span>
+            <span id="tray-count" class="bg-green-950/60 px-2.5 py-0.5 rounded-full text-yellow-300 border border-yellow-400/40">0 / 4</span>
+        </div>
+        
+        <div id="tray-container" class="flex justify-center gap-2.5">
+            <!-- Javascriptで生成 -->
+        </div>
+    </footer>
+
+    <script>
+        const ALL_ITEMS = [
+            { id: 'carrot', icon: '🥕', color: 'from-orange-600 to-amber-700' },
+            { id: 'chili', icon: '🌶️', color: 'from-red-600 to-rose-800' },
+            { id: 'lemon', icon: '🍋', color: 'from-yellow-500 to-amber-600' },
+            { id: 'apple', icon: '🍎', color: 'from-red-500 to-red-700' },
+            { id: 'eggplant', icon: '🍆', color: 'from-purple-600 to-indigo-900' },
+            { id: 'corn', icon: '🌽', color: 'from-yellow-600 to-amber-800' }
+        ];
+
+        const MAX_CAPACITY = 6;
+        let currentLevel = 1;
+        let shelves = [];
+        let tray = [];
+        let selected = null; // { source: 'shelf'|'tray', rowIndex, isLeft, index }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 1800);
+        }
+
+        // レベルに応じたステージ自動生成 (レベルが上がるごとにアイテム種数・棚段数が増加)
+        function initGame(lvl = 1) {
+            currentLevel = lvl;
+            const levelEl = document.getElementById('level-num');
+            if (levelEl) levelEl.innerText = currentLevel;
+
+            // レベルごとにアイテム数決定 (Level 1: 4種, Level 2: 5種, Level 3+: 6種)
+            const itemTypeCount = Math.min(4 + Math.floor((currentLevel - 1) / 2), ALL_ITEMS.length);
+            const activeItems = ALL_ITEMS.slice(0, itemTypeCount);
+
+            // 各アイテムが6個ずつあるプールを作成
+            let pool = [];
+            activeItems.forEach(item => {
+                for (let i = 0; i < MAX_CAPACITY; i++) {
+                    pool.push(item.id);
+                }
+            });
+
+            // シャッフル
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+
+            // 必要棚数の計算 (各段左右2個の棚。アイテム種数+1個分の空き枠余分を確保)
+            const totalShelvesCount = itemTypeCount + 1 + Math.floor(currentLevel / 3);
+            const rowCount = Math.max(3, Math.ceil(totalShelvesCount / 2));
+
+            shelves = [];
+            let poolIdx = 0;
+
+            for (let r = 0; r < rowCount; r++) {
+                const rowObj = { left: [], right: [] };
+                
+                // 左棚に詰める (満杯にはせずバラつきを持たせる)
+                const leftCount = (poolIdx < pool.length) ? Math.min(Math.floor(Math.random() * 3) + 3, pool.length - poolIdx) : 0;
+                for (let c = 0; c < leftCount; c++) {
+                    rowObj.left.push(pool[poolIdx++]);
+                }
+
+                // 右棚に詰める
+                const rightCount = (poolIdx < pool.length) ? Math.min(Math.floor(Math.random() * 3) + 3, pool.length - poolIdx) : 0;
+                for (let c = 0; c < rightCount; c++) {
+                    rowObj.right.push(pool[poolIdx++]);
+                }
+
+                shelves.push(rowObj);
+            }
+
+            // 残りプールがあれば空いてる棚へ配分
+            while (poolIdx < pool.length) {
+                for (let r = 0; r < shelves.length && poolIdx < pool.length; r++) {
+                    if (shelves[r].left.length < MAX_CAPACITY - 1) {
+                        shelves[r].left.push(pool[poolIdx++]);
+                    } else if (shelves[r].right.length < MAX_CAPACITY - 1) {
+                        shelves[r].right.push(pool[poolIdx++]);
+                    }
+                }
+            }
+
+            tray = [];
+            selected = null;
+
+            // モーダル非表示
+            const winModal = document.getElementById('win-modal');
+            if (winModal) winModal.classList.add('opacity-0', 'pointer-events-none');
+
+            render();
+        }
+
+        function render() {
+            const container = document.getElementById('shelf-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            shelves.forEach((row, rowIndex) => {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'shelf-row rounded-xl p-1.5 flex items-center justify-between gap-1';
+
+                // --- 左棚 ---
+                const leftShelfEl = document.createElement('div');
+                const isLeftComplete = row.left.length === MAX_CAPACITY && row.left.every(item => item === row.left[0]);
+                leftShelfEl.className = `flex-1 flex justify-end items-center gap-0.5 relative ${isLeftComplete ? 'completed-shelf' : ''}`;
+                
+                if (isLeftComplete) {
+                    const badge = document.createElement('div');
+                    badge.className = 'completed-badge';
+                    badge.innerText = '✨完成！！✨';
+                    leftShelfEl.appendChild(badge);
+                }
+
+                // 左棚のマスを描画 (奥 [0] -> 手前・中央 [MAX-1])
+                for (let i = 0; i < MAX_CAPACITY; i++) {
+                    const slot = document.createElement('div');
+                    const item = row.left[i];
+                    const isMovable = (i === row.left.length - 1);
+                    const isSelected = selected && selected.source === 'shelf' && selected.rowIndex === rowIndex && selected.isLeft && selected.index === i;
+
+                    slot.className = `flex-1 max-w-[36px] h-9 sm:h-10 rounded-lg flex items-center justify-center relative font-bold text-sm sm:text-base transition-all `;
+                    
+                    if (item) {
+                        const itemData = ALL_ITEMS.find(it => it.id === item) || { color: 'from-amber-600 to-amber-800', icon: '❓' };
+                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-85'} ${isSelected ? 'selected' : ''}`;
+                        slot.innerText = itemData.icon;
+                        slot.onclick = () => handleSlotClick(rowIndex, true);
+                    } else {
+                        slot.className += 'border border-dashed border-slate-400/70 bg-white/60 text-[9px] text-slate-500 font-bold flex items-center justify-center';
+                        slot.innerText = i === row.left.length ? '空' : '奥';
+                        slot.onclick = () => handleSlotClick(rowIndex, true);
+                    }
+                    leftShelfEl.appendChild(slot);
+                }
+
+                // --- 中央の「縦一列 空スペース（売り場通路）」 ---
+                const centerGapEl = document.createElement('div');
+                centerGapEl.className = 'w-5 sm:w-6 h-9 sm:h-10 border border-dashed border-red-400 bg-yellow-100/90 rounded-lg flex items-center justify-center text-[8px] sm:text-[9px] text-red-700 font-black flex-col leading-tight shrink-0 mx-0.5 shadow-xs';
+                centerGapEl.innerHTML = '<span>↔</span><span>通</span>';
+
+                // --- 右棚 ---
+                const rightShelfEl = document.createElement('div');
+                const isRightComplete = row.right.length === MAX_CAPACITY && row.right.every(item => item === row.right[0]);
+                rightShelfEl.className = `flex-1 flex justify-end items-center gap-0.5 relative ${isRightComplete ? 'completed-shelf' : ''}`;
+
+                if (isRightComplete) {
+                    const badge = document.createElement('div');
+                    badge.className = 'completed-badge';
+                    badge.innerText = '✨完成！！✨';
+                    rightShelfEl.appendChild(badge);
+                }
+
+                // 右棚のマスを描画 (手前・中央 [0] -> 奥 [MAX-1])
+                const rightEmptyCount = MAX_CAPACITY - row.right.length;
+                for (let i = 0; i < MAX_CAPACITY; i++) {
+                    const slot = document.createElement('div');
+                    const isItemSlot = i >= rightEmptyCount;
+                    const itemIndex = i - rightEmptyCount;
+                    const item = isItemSlot ? row.right[itemIndex] : null;
+                    const isMovable = (i === rightEmptyCount && row.right.length > 0);
+                    const isSelected = selected && selected.source === 'shelf' && selected.rowIndex === rowIndex && !selected.isLeft && selected.index === 0;
+
+                    slot.className = `flex-1 max-w-[36px] h-9 sm:h-10 rounded-lg flex items-center justify-center relative font-bold text-sm sm:text-base transition-all `;
+
+                    if (item) {
+                        const itemData = ALL_ITEMS.find(it => it.id === item) || { color: 'from-amber-600 to-amber-800', icon: '❓' };
+                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-85'} ${isSelected ? 'selected' : ''}`;
+                        slot.innerText = itemData.icon;
+                        slot.onclick = () => handleSlotClick(rowIndex, false);
+                    } else {
+                        slot.className += 'border border-dashed border-slate-400/70 bg-white/60 text-[9px] text-slate-500 font-bold flex items-center justify-center';
+                        slot.innerText = (i === rightEmptyCount - 1) ? '空' : '奥';
+                        slot.onclick = () => handleSlotClick(rowIndex, false);
+                    }
+                    rightShelfEl.appendChild(slot);
+                }
+
+                rowEl.appendChild(leftShelfEl);
+                rowEl.appendChild(centerGapEl);
+                rowEl.appendChild(rightShelfEl);
+                container.appendChild(rowEl);
+            });
+
+            // トレイの描画
+            const trayContainer = document.getElementById('tray-container');
+            if (trayContainer) {
+                trayContainer.innerHTML = '';
+                for (let i = 0; i < 4; i++) {
+                    const slot = document.createElement('div');
+                    const item = tray[i];
+                    const isSelected = selected && selected.source === 'tray' && selected.index === i;
+                    
+                    slot.className = `w-11 h-13 rounded-xl tray-slot flex items-center justify-center text-xl relative transition-all ${isSelected ? 'selected' : ''}`;
+                    if (item) {
+                        const itemData = ALL_ITEMS.find(it => it.id === item) || { icon: '❓' };
+                        slot.innerText = itemData.icon;
+                        slot.onclick = () => handleTrayClick(i);
+                    } else {
+                        slot.onclick = () => handleTrayClick(i);
+                    }
+                    trayContainer.appendChild(slot);
+                }
+            }
+
+            const trayCountEl = document.getElementById('tray-count');
+            if (trayCountEl) {
+                trayCountEl.innerText = `${tray.length} / 4`;
+            }
+        }
+
+        // 最前列（★付き）または棚全般へのアクション判定
+        function handleSlotClick(rowIndex, isLeft) {
+            const shelf = isLeft ? shelves[rowIndex].left : shelves[rowIndex].right;
+            const topIndex = isLeft ? shelf.length - 1 : 0;
+            const topItem = shelf.length > 0 ? shelf[topIndex] : null;
+
+            if (selected) {
+                // 同じ場所を再選択した場合は選択解除
+                if (selected.source === 'shelf' && selected.rowIndex === rowIndex && selected.isLeft === isLeft) {
+                    selected = null;
+                    render();
+                    return;
+                }
+
+                // 移動先の棚への配置チェック
+                const selectedItem = getSelectedItem();
+                if (shelf.length >= MAX_CAPACITY) {
+                    showToast("この棚は満杯です！");
+                    return;
+                }
+
+                // ★付きの元の絵文字と動かそうとしている絵文字が同じかチェック
+                if (topItem && topItem !== selectedItem) {
+                    showToast("★マークの絵文字が違う棚には置けません！");
+                    return;
+                }
+
+                // 移動の実行
+                removeSelectedItem();
+                if (isLeft) {
+                    shelf.push(selectedItem);
+                } else {
+                    shelf.unshift(selectedItem); // 右棚は中央側(0番目)に追加して奥へ詰める
+                }
+                selected = null;
+                render();
+                checkWin();
+            } else {
+                // 選択動作: 最前列(★付き)のみ選択可能
+                if (shelf.length === 0) {
+                    showToast("この棚は空です！");
+                    return;
+                }
+                selected = { source: 'shelf', rowIndex, isLeft, index: topIndex };
+                render();
+            }
+        }
+
+        function handleTrayClick(index) {
+            if (selected) {
+                if (selected.source === 'tray' && selected.index === index) {
+                    selected = null;
+                    render();
+                    return;
+                }
+
+                // トレイへの移動
+                if (!tray[index]) {
+                    if (tray.length >= 4) {
+                        showToast("トレイがいっぱいです！");
+                        return;
+                    }
+                    const itemToMove = getSelectedItem();
+                    removeSelectedItem();
+                    tray.push(itemToMove);
+                    selected = null;
+                    render();
+                }
+            } else {
+                if (tray[index]) {
+                    selected = { source: 'tray', index };
+                    render();
+                }
+            }
+        }
+
+        function getSelectedItem() {
+            if (!selected) return null;
+            if (selected.source === 'shelf') {
+                const shelf = selected.isLeft ? shelves[selected.rowIndex].left : shelves[selected.rowIndex].right;
+                return shelf[selected.index];
+            } else {
+                return tray[selected.index];
+            }
+        }
+
+        function removeSelectedItem() {
+            if (selected.source === 'shelf') {
+                const shelf = selected.isLeft ? shelves[selected.rowIndex].left : shelves[selected.rowIndex].right;
+                if (selected.isLeft) {
+                    shelf.pop();
+                } else {
+                    shelf.shift(); // 右棚は0番目を取り出す
+                }
+            } else {
+                tray.splice(selected.index, 1);
+            }
+        }
+
+        function checkWin() {
+            let isComplete = true;
+            shelves.forEach(row => {
+                [row.left, row.right].forEach(shelf => {
+                    if (shelf.length > 0 && (shelf.length !== MAX_CAPACITY || !shelf.every(item => item === shelf[0]))) {
+                        isComplete = false;
+                    }
+                });
+            });
+
+            if (isComplete && tray.length === 0) {
+                setTimeout(() => {
+                    const winModal = document.getElementById('win-modal');
+                    if (winModal) {
+                        winModal.classList.remove('opacity-0', 'pointer-events-none');
+                    }
+                }, 300);
+            }
+        }
+
+        function nextLevel() {
+            initGame(currentLevel + 1);
+        }
+
+        window.onload = function() {
+            initGame(1);
+        };
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Master: リアル棚整理パズル</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap');
+        
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 45%, #F1F8E9 100%);
+            background-image: 
+                radial-gradient(rgba(76, 175, 80, 0.08) 2px, transparent 2px),
+                linear-gradient(180deg, #E8F5E9 0%, #FFFDE7 50%, #DCEDC8 100%);
+            background-size: 24px 24px, 100% 100%;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* スーパーの商品陳列ゴンドラ棚風 */
+        .wood-shelf {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            box-shadow: 0 12px 28px rgba(27, 94, 32, 0.18), inset 0 2px 0 #FFFFFF;
+            border: 5px solid #2E7D32;
+            position: relative;
+        }
+
+        /* 棚上部のスーパー看板風ストライプ */
+        .supermarket-awning {
+            background: repeating-linear-gradient(
+                90deg,
+                #E53935,
+                #E53935 16px,
+                #FFFFFF 16px,
+                #FFFFFF 32px
+            );
+            height: 10px;
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        /* 各段の陳列棚と黄色いプライスレール（値札バー） */
+        .shelf-row {
+            background: linear-gradient(180deg, #ECEFF1 0%, #CFD8DC 85%, #FDD835 85%, #FBC02D 100%);
+            border: 2px solid #B0BEC5;
+            border-bottom: 4px solid #F57F17;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .item-card {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .item-card.movable {
+            border: 3px solid #FF6F00;
+            box-shadow: 0 0 12px rgba(255, 111, 0, 0.65);
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        .item-card.movable::after {
+            content: "★";
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #FFCA28;
+            color: #B71C1C;
+            font-size: 11px;
+            font-weight: 900;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1.5px solid #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .selected {
+            border-color: #EF4444 !important;
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.8) !important;
+            transform: translateY(-4px) scale(1.08) !important;
+        }
+
+        /* 完成した棚のスタイル */
+        .completed-shelf {
+            border: 2px solid #00C853 !important;
+            background: rgba(0, 200, 83, 0.12);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 200, 83, 0.35) !important;
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FF3D00, #DD2C00);
+            color: #FFFDE7;
+            border: 1.5px solid #FFEA00;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            z-index: 20;
+        }
+
+        /* 買い物カゴ風一時置きトレイ */
+        .tray-slot {
+            background: #FFFFFF;
+            border: 2.5px dashed #43A047;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen max-w-md mx-auto text-slate-800 overflow-hidden">
+
+    <!-- スーパー特売風ヘッダー -->
+    <header class="p-3 flex justify-between items-center bg-gradient-to-r from-green-700 via-green-600 to-emerald-600 text-white shadow-md border-b-4 border-yellow-400">
+        <div class="flex items-center gap-2">
+            <div class="bg-yellow-400 text-red-700 font-black text-xs px-2 py-1 rounded-lg shadow transform -rotate-3 border border-white">
+                新鮮市場
+            </div>
+            <div>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="bg-red-600 border-2 border-yellow-300 px-2.5 sm:px-3 py-1 rounded-full text-xs font-black text-yellow-200 shadow">
+                LEVEL <span id="level-num">1</span>
+            </div>
+            <button id="undo-btn" onclick="undoMove()" disabled class="bg-sky-500 hover:bg-sky-400 disabled:opacity-40 disabled:pointer-events-none text-white font-black px-2.5 py-2 rounded-xl text-xs shadow transition active:scale-95 flex items-center gap-1" title="一手戻す">
+                <i class="fa-solid fa-reply"></i>
+                <span class="hidden sm:inline">戻す</span>
+            </button>
+            <button onclick="initGame(currentLevel)" class="bg-yellow-400 hover:bg-yellow-300 text-green-950 font-black p-2 rounded-xl text-xs shadow transition active:scale-95" title="最初からやり直す">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 通知トースト -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-red-600 text-white border-2 border-yellow-300 text-xs px-4 py-2 rounded-full font-black shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        メッセージ
+    </div>
+
+    <!-- クリアオーバーレイ -->
+    <div id="win-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center gap-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white border-4 border-green-600 rounded-3xl p-6 mx-4 max-w-xs w-full flex flex-col items-center text-center shadow-2xl">
+            <div class="text-5xl animate-bounce mb-2">🛒✨</div>
+            <div class="bg-red-600 text-yellow-300 text-[10px] font-black px-3 py-0.5 rounded-full mb-1">完売御礼！</div>
+            <h2 class="text-2xl font-black text-green-700 tracking-wider">LEVEL COMPLETE !!</h2>
+            <p class="text-slate-600 text-xs font-bold mt-1">売り場の陳列がピカピカに揃いました！</p>
+            <button onclick="nextLevel()" class="mt-4 w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-black px-6 py-3 rounded-full text-sm shadow-lg transition transform active:scale-95 border-2 border-yellow-300">
+                次の売り場へ進む ➔
+            </button>
+        </div>
+    </div>
+
+    <!-- パズルメインエリア（スーパー陳列ゴンドラ） -->
+    <main class="flex-1 p-2 flex flex-col justify-center items-center overflow-y-auto">
+        <div class="wood-shelf w-full rounded-2xl overflow-hidden flex flex-col">
+            <!-- 赤白ストライプの店頭テント装飾 -->
+            <div class="supermarket-awning w-full"></div>
+
+            <div class="p-2.5 flex flex-col gap-2">
+                <div class="text-center text-[10px] text-green-800 font-black tracking-wider flex items-center justify-center gap-2 bg-green-100/80 py-1 px-2 rounded-lg border border-green-300">
+                    <span>← 奥に陳列</span>
+                    <span class="bg-red-600 px-2 py-0.5 rounded text-yellow-200 shadow-xs">売り場中央通路</span>
+                    <span>奥に陳列 →</span>
+                </div>
+
+                <div id="shelf-container" class="flex flex-col gap-2.5">
+                    <!-- Javascriptで生成 -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 買い物カゴ風・一時置きトレイ -->
+    <footer class="p-3 bg-gradient-to-t from-green-800 to-green-700 border-t-4 border-yellow-400 flex flex-col gap-2 shadow-inner">
+        <div class="flex justify-between items-center text-xs px-1 text-white font-black">
+            <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-basket-shopping text-yellow-300"></i>
+                <span>買い物カゴ（一時置き）</span>
+            </span>
+            <span id="tray-count" class="bg-green-950/60 px-2.5 py-0.5 rounded-full text-yellow-300 border border-yellow-400/40">0 / 4</span>
+        </div>
+        
+        <div id="tray-container" class="flex justify-center gap-2.5">
+            <!-- Javascriptで生成 -->
+        </div>
+    </footer>
+
+    <script>
+        const ALL_ITEMS = [
+            { id: 'carrot', icon: '🥕', color: 'from-orange-600 to-amber-700' },
+            { id: 'chili', icon: '🌶️', color: 'from-red-600 to-rose-800' },
+            { id: 'lemon', icon: '🍋', color: 'from-yellow-500 to-amber-600' },
+            { id: 'apple', icon: '🍎', color: 'from-red-500 to-red-700' },
+            { id: 'eggplant', icon: '🍆', color: 'from-purple-600 to-indigo-900' },
+            { id: 'corn', icon: '🌽', color: 'from-yellow-600 to-amber-800' }
+        ];
+
+        const MAX_CAPACITY = 6;
+        let currentLevel = 1;
+        let shelves = [];
+        let tray = [];
+        let selected = null; // { source: 'shelf'|'tray', rowIndex, isLeft, index }
+        let lastState = null; // 一手戻す用の直前状態保存
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toast.hideTimeout);
+            toast.hideTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        function initGame(level) {
+            currentLevel = level;
+            const levelEl = document.getElementById('level-num');
+            if (levelEl) levelEl.innerText = currentLevel;
+
+            // レベルに応じたアイテム種類数（4〜6種類）と棚の段数（3〜5段）
+            const itemTypeCount = Math.min(4 + Math.floor((level - 1) / 2), ALL_ITEMS.length);
+            const rowCount = Math.min(3 + Math.floor((level - 1) / 3), 5);
+            const activeItems = ALL_ITEMS.slice(0, itemTypeCount);
+
+            // 各アイテムを正確に MAX_CAPACITY (6個) ずつ用意
+            let pool = [];
+            activeItems.forEach(item => {
+                for (let i = 0; i < MAX_CAPACITY; i++) {
+                    pool.push(item.id);
+                }
+            });
+
+            // シャッフル
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+
+            // 棚を初期化してアイテムを分配
+            shelves = Array.from({ length: rowCount }, () => ({ left: [], right: [] }));
+            const totalSlots = rowCount * 2;
+            let poolIdx = 0;
+
+            // 空き棚を1〜2つ残すように配分（最低1つは空に近い棚を作る）
+            const fillableShelves = Math.min(itemTypeCount, totalSlots - 1);
+            const itemsPerShelf = Math.ceil(pool.length / fillableShelves);
+
+            let shelfCounter = 0;
+            for (let r = 0; r < rowCount; r++) {
+                for (const side of ['left', 'right']) {
+                    if (shelfCounter < fillableShelves && poolIdx < pool.length) {
+                        const count = Math.min(MAX_CAPACITY, itemsPerShelf, pool.length - poolIdx);
+                        for (let k = 0; k < count; k++) {
+                            shelves[r][side].push(pool[poolIdx++]);
+                        }
+                        shelfCounter++;
+                    }
+                }
+            }
+
+            // 残ったアイテムがあれば空きのある棚へ分配
+            while (poolIdx < pool.length) {
+                for (let r = 0; r < rowCount && poolIdx < pool.length; r++) {
+                    if (shelves[r].left.length < MAX_CAPACITY) {
+                        shelves[r].left.push(pool[poolIdx++]);
+                    } else if (shelves[r].right.length < MAX_CAPACITY && shelfCounter < totalSlots) {
+                        shelves[r].right.push(pool[poolIdx++]);
+                    }
+                }
+            }
+
+            tray = [];
+            selected = null;
+            lastState = null;
+
+            // モーダル非表示
+            const winModal = document.getElementById('win-modal');
+            if (winModal) winModal.classList.add('opacity-0', 'pointer-events-none');
+
+            render();
+        }
+
+        // 現在の棚とトレイの状態を1手分保存
+        function saveStateForUndo() {
+            lastState = {
+                shelves: shelves.map(row => ({
+                    left: [...row.left],
+                    right: [...row.right]
+                })),
+                tray: [...tray]
+            };
+        }
+
+        // 一手だけ戻す処理
+        function undoMove() {
+            if (!lastState) {
+                showToast("戻せる手がありません！");
+                return;
+            }
+            shelves = lastState.shelves.map(row => ({
+                left: [...row.left],
+                right: [...row.right]
+            }));
+            tray = [...lastState.tray];
+            selected = null;
+            lastState = null; // 1手のみ戻せるように消費
+            showToast("一手戻しました！");
+            render();
+        }
+
+        function render() {
+            const undoBtn = document.getElementById('undo-btn');
+            if (undoBtn) {
+                undoBtn.disabled = !lastState;
+            }
+
+            const container = document.getElementById('shelf-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            shelves.forEach((row, rowIndex) => {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'shelf-row rounded-xl p-1.5 flex items-center justify-between gap-1';
+
+                // --- 左棚 ---
+                const leftShelfEl = document.createElement('div');
+                const isLeftComplete = row.left.length === MAX_CAPACITY && row.left.every(item => item === row.left[0]);
+                leftShelfEl.className = `flex-1 flex justify-end items-center gap-0.5 relative ${isLeftComplete ? 'completed-shelf' : ''}`;
+                
+                if (isLeftComplete) {
+                    const badge = document.createElement('div');
+                    badge.className = 'completed-badge';
+                    badge.innerText = '✨完成！！✨';
+                    leftShelfEl.appendChild(badge);
+                }
+
+                // 左棚のマスを描画 (奥 [0] -> 手前・中央 [MAX-1])
+                for (let i = 0; i < MAX_CAPACITY; i++) {
+                    const slot = document.createElement('div');
+                    const item = row.left[i];
+                    const isMovable = (i === row.left.length - 1);
+                    const isSelected = selected && selected.source === 'shelf' && selected.rowIndex === rowIndex && selected.isLeft && selected.index === i;
+
+                    slot.className = `flex-1 max-w-[36px] h-9 sm:h-10 rounded-lg flex items-center justify-center relative font-bold text-sm sm:text-base transition-all `;
+                    
+                    if (item) {
+                        const itemData = ALL_ITEMS.find(it => it.id === item) || { color: 'from-amber-600 to-amber-800', icon: '❓' };
+                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-85'} ${isSelected ? 'selected' : ''}`;
+                        slot.innerText = itemData.icon;
+                        slot.onclick = () => handleSlotClick(rowIndex, true);
+                    } else {
+                        slot.className += 'border border-dashed border-slate-400/70 bg-white/60 text-[9px] text-slate-500 font-bold flex items-center justify-center';
+                        slot.innerText = i === row.left.length ? '空' : '奥';
+                        slot.onclick = () => handleSlotClick(rowIndex, true);
+                    }
+                    leftShelfEl.appendChild(slot);
+                }
+
+                // --- 中央の「縦一列 空スペース（売り場通路）」 ---
+                const centerGapEl = document.createElement('div');
+                centerGapEl.className = 'w-5 sm:w-6 h-9 sm:h-10 border border-dashed border-red-400 bg-yellow-100/90 rounded-lg flex items-center justify-center text-[8px] sm:text-[9px] text-red-700 font-black flex-col leading-tight shrink-0 mx-0.5 shadow-xs';
+                centerGapEl.innerHTML = '<span>↔</span><span>通</span>';
+
+                // --- 右棚 ---
+                const rightShelfEl = document.createElement('div');
+                const isRightComplete = row.right.length === MAX_CAPACITY && row.right.every(item => item === row.right[0]);
+                rightShelfEl.className = `flex-1 flex justify-end items-center gap-0.5 relative ${isRightComplete ? 'completed-shelf' : ''}`;
+
+                if (isRightComplete) {
+                    const badge = document.createElement('div');
+                    badge.className = 'completed-badge';
+                    badge.innerText = '✨完成！！✨';
+                    rightShelfEl.appendChild(badge);
+                }
+
+                // 右棚のマスを描画 (手前・中央 [0] -> 奥 [MAX-1])
+                const rightEmptyCount = MAX_CAPACITY - row.right.length;
+                for (let i = 0; i < MAX_CAPACITY; i++) {
+                    const slot = document.createElement('div');
+                    const isItemSlot = i >= rightEmptyCount;
+                    const itemIndex = i - rightEmptyCount;
+                    const item = isItemSlot ? row.right[itemIndex] : null;
+                    const isMovable = (i === rightEmptyCount && row.right.length > 0);
+                    const isSelected = selected && selected.source === 'shelf' && selected.rowIndex === rowIndex && !selected.isLeft && selected.index === 0;
+
+                    slot.className = `flex-1 max-w-[36px] h-9 sm:h-10 rounded-lg flex items-center justify-center relative font-bold text-sm sm:text-base transition-all `;
+
+                    if (item) {
+                        const itemData = ALL_ITEMS.find(it => it.id === item) || { color: 'from-amber-600 to-amber-800', icon: '❓' };
+                        slot.className += `item-card bg-gradient-to-br ${itemData.color} ${isMovable ? 'movable' : 'opacity-85'} ${isSelected ? 'selected' : ''}`;
+                        slot.innerText = itemData.icon;
+                        slot.onclick = () => handleSlotClick(rowIndex, false);
+                    } else {
+                        slot.className += 'border border-dashed border-slate-400/70 bg-white/60 text-[9px] text-slate-500 font-bold flex items-center justify-center';
+                        slot.innerText = (i === rightEmptyCount - 1) ? '空' : '奥';
+                        slot.onclick = () => handleSlotClick(rowIndex, false);
+                    }
+                    rightShelfEl.appendChild(slot);
+                }
+
+                rowEl.appendChild(leftShelfEl);
+                rowEl.appendChild(centerGapEl);
+                rowEl.appendChild(rightShelfEl);
+                container.appendChild(rowEl);
+            });
+
+            // トレイの描画
+            const trayContainer = document.getElementById('tray-container');
+            if (trayContainer) {
+                trayContainer.innerHTML = '';
+                for (let i = 0; i < 4; i++) {
+                    const slot = document.createElement('div');
+                    const item = tray[i];
+                    const isSelected = selected && selected.source === 'tray' && selected.index === i;
+                    
+                    slot.className = `w-11 h-13 rounded-xl tray-slot flex items-center justify-center text-xl relative transition-all ${isSelected ? 'selected' : ''}`;
+                    if (item) {
+                        const itemData = ALL_ITEMS.find(it => it.id === item) || { icon: '❓' };
+                        slot.innerText = itemData.icon;
+                        slot.onclick = () => handleTrayClick(i);
+                    } else {
+                        slot.onclick = () => handleTrayClick(i);
+                    }
+                    trayContainer.appendChild(slot);
+                }
+            }
+
+            const trayCountEl = document.getElementById('tray-count');
+            if (trayCountEl) {
+                trayCountEl.innerText = `${tray.length} / 4`;
+            }
+        }
+
+        // 最前列（★付き）または棚全般へのアクション判定
+        function handleSlotClick(rowIndex, isLeft) {
+            const shelf = isLeft ? shelves[rowIndex].left : shelves[rowIndex].right;
+            const topIndex = isLeft ? shelf.length - 1 : 0;
+            const topItem = shelf.length > 0 ? shelf[topIndex] : null;
+
+            if (selected) {
+                // 同じ場所を再選択した場合は選択解除
+                if (selected.source === 'shelf' && selected.rowIndex === rowIndex && selected.isLeft === isLeft) {
+                    selected = null;
+                    render();
+                    return;
+                }
+
+                // 移動先の棚への配置チェック
+                const selectedItem = getSelectedItem();
+                if (shelf.length >= MAX_CAPACITY) {
+                    showToast("この棚は満杯です！");
+                    return;
+                }
+
+                // ★付きの元の絵文字と動かそうとしている絵文字が同じかチェック
+                if (topItem && topItem !== selectedItem) {
+                    showToast("★マークの絵文字が違う棚には置けません！");
+                    return;
+                }
+
+                // 移動の実行前に1手分保存
+                saveStateForUndo();
+                removeSelectedItem();
+                if (isLeft) {
+                    shelf.push(selectedItem);
+                } else {
+                    shelf.unshift(selectedItem); // 右棚は中央側(0番目)に追加して奥へ詰める
+                }
+                selected = null;
+                render();
+                checkWin();
+            } else {
+                // 選択動作: 最前列(★付き)のみ選択可能
+                if (shelf.length === 0) {
+                    showToast("この棚は空です！");
+                    return;
+                }
+                selected = { source: 'shelf', rowIndex, isLeft, index: topIndex };
+                render();
+            }
+        }
+
+        function handleTrayClick(index) {
+            if (selected) {
+                if (selected.source === 'tray' && selected.index === index) {
+                    selected = null;
+                    render();
+                    return;
+                }
+
+                // トレイへの移動
+                if (!tray[index]) {
+                    if (tray.length >= 4) {
+                        showToast("トレイがいっぱいです！");
+                        return;
+                    }
+                    // 移動の実行前に1手分保存
+                    saveStateForUndo();
                     const itemToMove = getSelectedItem();
                     removeSelectedItem();
                     tray.push(itemToMove);
